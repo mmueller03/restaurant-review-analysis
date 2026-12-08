@@ -1,5 +1,7 @@
 # Restaurant Review Analysis: Menu and Operations Recommendations
 
+**[View the presentation →](https://mmueller03.github.io/restaurant-review-analysis/)** (12 slides with the full speaker script beside each one)
+
 **Business question:** A three-location poke bowl chain has 90 customer reviews. What should the owner fix, add to the menu, and change at each location?
 
 **Answer in one line:** Poke Paradise is the strongest location and Aloha Bowl needs the most help. Lower the salt in the Aloha Classic Bowl, add a plant-based bowl and a bigger protein bowl, and fix one operating problem per location (lunch speed, noise, drinks), all backed by customer quotes.
@@ -46,7 +48,8 @@
 | 5. Scoring and coding | `scripts/03_score_and_tag.py`, `data/labels/review_codes.csv`, `docs/03_data_dictionary.md` | Done |
 | 6. Validation and method audit | `scripts/04_validate.py`, `reports/04_validation_report.txt`, `docs/05_method_and_validation.md` | Done, all checks pass |
 | 7. Findings and recommendations | `scripts/05_build_findings.py`, `reports/`, `docs/06_findings_and_recommendations.md` | Done |
-| Original class work | `original/` (Colab notebook and 11-slide deck as PDF) | Spring 2026 |
+| Presentation | `index.html` + `slides/` (the 11-slide class deck plus a 12th slide on the rebuild check), also as PDF in `original/` | Done |
+| Original class work | `original/` (Colab notebook as submitted) | Spring 2026 |
 
 ## Run it
 ```

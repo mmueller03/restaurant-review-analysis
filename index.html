@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Using Customer Reviews to Improve Poke Restaurant Strategy — Presentation &amp; Notes</title>
+<meta name="description" content="Customer review text mining for a three-location poke restaurant chain, turned into menu and operations recommendations. Slides with the full speaker script.">
+<style>
+  :root {
+    --ink: #0f3550;
+    --ink-deep: #0b2638;
+    --mint: #1ba1e2;
+    --paper: #f6f8f8;
+    --line: #d8e2e2;
+    --muted: #5b7077;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.65 "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+    color: var(--ink-deep);
+    background: var(--paper);
+  }
+  header {
+    background: var(--ink);
+    color: #fff;
+    padding: 22px 28px;
+  }
+  header h1 { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; font-size: 0.86rem; color: #a9cbe0; }
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(300px, 27rem) 1fr;
+    gap: 0;
+    min-height: calc(100vh - 84px);
+  }
+  .notes {
+    padding: 30px 28px 60px;
+    border-right: 1px solid var(--line);
+    background: #fff;
+  }
+  .kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mint);
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+  .notes h2 { margin: 0 0 20px; font-size: 1.3rem; line-height: 1.3; letter-spacing: -0.01em; }
+  .script { white-space: pre-wrap; color: #24454c; }
+  .script.empty { color: var(--muted); font-style: italic; }
+  .stage {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    background: var(--paper);
+  }
+  .stage img {
+    width: 100%;
+    max-width: 1100px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(7,44,51,.08), 0 12px 32px rgba(7,44,51,.14);
+    display: block;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 1100px;
+  }
+  button {
+    font: inherit;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { border-color: var(--mint); color: var(--mint); }
+  button:disabled { opacity: .38; cursor: default; }
+  .count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; }
+  .dots { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .dots button {
+    width: 26px; height: 26px; padding: 0; border-radius: 6px;
+    font-size: .72rem; color: var(--muted);
+  }
+  .dots button[aria-current="true"] {
+    background: var(--ink); color: #fff; border-color: var(--ink);
+  }
+  .hint { color: var(--muted); font-size: .82rem; margin: 0; }
+  @media (max-width: 900px) {
+    .wrap { grid-template-columns: 1fr; }
+    .notes { order: 2; border-right: none; border-top: 1px solid var(--line); }
+    .stage { order: 1; padding: 18px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #0e1f23; --line: #1e3940; --muted: #8aa8ae; --ink-deep: #e8f2f2; }
+    body { color: var(--ink-deep); }
+    .notes { background: #13283a; }
+    .script { color: #cbdde0; }
+    button { background: #13283a; color: #e8f2f2; }
+    .dots button[aria-current="true"] { background: var(--mint); color: #0b2638; border-color: var(--mint); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Using Customer Reviews to Improve Poke Restaurant Strategy</h1>
+  <p>GB891 Text Mining &middot; Menu and operations recommendations from customer reviews &middot; <a href="https://github.com/mmueller03/restaurant-review-analysis" style="color:inherit">analysis on GitHub</a></p>
+</header>
+
+<div class="wrap">
+  <aside class="notes">
+    <p class="kicker" id="kicker"></p>
+    <h2 id="title"></h2>
+    <div class="script" id="script"></div>
+  </aside>
+
+  <main class="stage">
+    <img id="slide" alt="" >
+    <div class="bar">
+      <button id="prev" type="button">&larr; Prev</button>
+      <button id="next" type="button">Next &rarr;</button>
+      <span class="count"><span id="cur">1</span> / 12</span>
+      <div class="dots" id="dots"></div>
+    </div>
+    <p class="hint">Use the arrow keys to move between slides.</p>
+  </main>
+</div>
+
+<script>
+const SLIDES = [{"n": 1, "kicker": "", "title": "Using Customer Reviews to Improve Poke Restaurant Strategy", "notes": "Here’s my presentation on using customer reviews to improve poke restaurant strategy.\nThe goal of this project was to take open-ended review text\nand turn it into useful business recommendations.\nInstead of only looking at ratings or individual complaints,\nI looked for repeated patterns across reviews.\n\nThe final recommendations focus on three areas: improving one existing bowl,\nadding two new bowls, and making restaurant-specific changes to improve the customer experience."}, {"n": 2, "kicker": "THE ANSWER", "title": "Fix one bowl, add two, and make three location-specific changes", "notes": "The current situation is that the poke restaurant owner has customer review data\nfrom three poke restaurants and wants to better understand what customers are saying across locations.\nThe complication is that the reviews are open-ended.\nCustomers talk about many different things,\nincluding food quality, bowl options, service, value, wait times, and overall restaurant experience.\nThat makes the feedback useful, but also difficult to summarize by hand.\n\nThe main question is:\nwhat should the owner change to improve customer satisfaction and strengthen the menu?\n\nMy answer is that the owner should take six clear actions:\nadjust one existing bowl, add two targeted new bowls,\nand make three location-specific restaurant changes.\nEach recommendation is based on repeated review themes and customer quotes."}, {"n": 3, "kicker": "APPROACH", "title": "Turning open-ended comments into structured business insights", "notes": "The analysis started with 90 total customer reviews.\nThere were 3 restaurants: Aloha Bowl, Island Fresh, and Poke Paradise.\nEach restaurant had 30 reviews, so the comparison is balanced across locations.\n\nFirst, I cleaned the review text so it could be analyzed more consistently.\nThis included preparing the text for sentiment scoring and theme classification.\n\nSecond, I scored sentiment so each review could be treated as positive, neutral, or negative.\nThis helped compare the overall tone across the restaurant reviews.\n\nThird, I classified comments into business themes, such as:\nfreshness, wait time, portion value, vegan options, service, and atmosphere.\n\nFinally, I pulled customer quotes to support each recommendation.\nI thought it would be more useful for recommendations to connect back to what customers actually said."}, {"n": 4, "kicker": "FINDING 1", "title": "Poke Paradise leads; Aloha Bowl has the clearest improvement opportunity", "notes": "The first major finding is that the restaurants are all receiving\nmostly positive feedback, but they are not performing equally.\nPoke Paradise has the strongest overall customer experience.\nIt had the highest average sentiment score, around 0.52,\nand the highest positive review rate at 90%. It also had no negative reviews in this dataset.\n\nIsland Fresh also performs well. Its average sentiment was about 0.42,\nand its positive review rate was about 76.7%.\nThe main issue for Island Fresh is not the food itself. It is more related to lunch rush speed and wait times.\n\nAloha Bowl is still mostly positive, but it has the clearest improvement opportunity.\nIt had the lowest average sentiment score at about 0.33 and the lowest positive review rate at 70%.\nThe biggest improvement areas for Aloha Bowl are salt and shoyu sauce, vegan options, and dining comfort.\n\nSo the main takeaway is that Poke Paradise is strongest overall,\nIsland Fresh needs operational speed improvements, and Aloha Bowl has the most direct product and experience issues to fix."}, {"n": 5, "kicker": "FINDING 2", "title": "Each restaurant has a different customer feedback pattern", "notes": "After looking at the sentiment results,\nI also reviewed the main customer themes for each restaurant.\n\nFor Aloha Bowl, customers often praised freshness, customization, and friendly service.\nThe improvement areas were also clear.\nCustomers mentioned salt or shoyu sauce issues, limited vegan options, and loud or crowded dining.\n\nFor Island Fresh, the strengths were food quality, tropical flavors, and value.\nCustomers seemed to like the food itself,\nbut the main improvement areas were lunch rush speed, order accuracy, and convenience.\n\nFor Poke Paradise, the strengths were service, creative seasonal bowls, and the strongest overall sentiment.\nThe improvement areas were smaller,\nbut customers still mentioned portion value, drink options, and small seating space.\n\nThe data is showing us that the owner should not treat all three restaurants the same way.\nEach location has a different customer pattern, so each one needs a different type of improvement."}, {"n": 6, "kicker": "RECOMMENDATION 1", "title": "Lower the salt in the Aloha Classic shoyu bowl", "notes": "The first product recommendation is to adjust the Aloha Classic Bowl.\nThe action is simple: reduce the salt level in the shoyu sauce and offer sauce on the side.\nThis keeps the bowl’s identity but gives customers more control over the flavor.\n\nAloha Bowl had the strongest product-level issue in the reviews,\naround salt and the shoyu sauce.\nTwo customer reviews strongly support this. One customer said,\n“The sauces were delicious, but my classic bowl was super salty.”\nAnother said, “Too salty sometimes, especially the shoyu sauce.”\n\nThis recommendation is a low-risk improvement.\nThe restaurant does not need to remove the bowl or completely redesign it.\nIt just needs to adjust the sauce balance and give customers more control."}, {"n": 7, "kicker": "RECOMMENDATION 2", "title": "New bowl: Garden Island Power Bowl", "notes": "The first new bowl recommendation is the Garden Island Power Bowl.\nThe purpose of this bowl is to fill the vegan and vegetarian gap.\nThe review data showed that some customers liked the freshness of the food,\nbut still felt the plant-based options were limited.\n\nThe bowl would include crispy or marinated tofu,\nbrown rice or mixed greens, roasted sweet potato or extra edamame,\navocado, cucumber, seaweed salad or nori strips, pickled carrots or cabbage,\nsesame seeds, green onion, and sesame ginger sauce.\n\nIt could also offer an optional spicy sauce or heat level for customers who want more flavor or a bit of kick.\n\nThe customer evidence supports this direction. Customers said things like,\n“They need more choices for vegans,”\n“Fresh ingredients but limited vegan choices,”\nand “Wish they had more vegetarian options, but overall very tasty.”\n\nThis bowl is designed to be more than a basic tofu bowl.\nIt is meant to feel filling, colorful, and complete,\nso vegan and vegetarian customers have a stronger option\ninstead of having to customize around a seafood-focused menu."}, {"n": 8, "kicker": "RECOMMENDATION 3", "title": "New bowl: Island Crunch Protein Bowl", "notes": "The second new bowl recommendation is the Island Crunch Protein Bowl.\nThe purpose of this bowl is to improve portion value\nwhile building on the positive feedback around creative and seasonal bowls.\n\nThis bowl would include salmon, shrimp, or both, along with white rice or sushi rice,\ncucumber, avocado, edamame, pickled red onion or cabbage,\ncrispy onions or coconut crunch topping, sesame seeds, green onion,\nand a light spicy mayo or citrus shoyu sauce.\nIt could also include an optional protein upgrade.\n\nThe customer evidence shows why this bowl makes sense.\nOne customer said, “Ingredients taste very fresh, but bowls could be more filling.”\nAnother said, “Love their seasonal special bowls, always creative.”\nAnother review mentioned that the coconut shrimp topping was amazing.\n\nSo this bowl is not just about adding another seafood option.\nIt is designed to feel more filling and higher value,\nwhile still matching the fresh and creative style that customers already like."}, {"n": 9, "kicker": "RECOMMENDATIONS 4 TO 6", "title": "Each location needs a different fix: speed, comfort, or value", "notes": "In addition to the bowl recommendations, the owner should make three restaurant-specific changes.\nFirst, Island Fresh should improve lunch rush speed.\nThis was the strongest operational issue in the review data.\nCustomers liked the flavors, but some reviews said the service could be slow during busy times.\nImproving staffing, prep flow, or final order checks during the lunch rush could help reduce friction.\n\nSecond, Aloha Bowl should improve dining comfort.\nCustomers mentioned loudness, seating, and crowding.\nOne review said, “Music can be loud sometimes, making conversations difficult.”\nThis suggests the restaurant could lower music volume, improve seating flow,\nand make the dining area more comfortable during busy periods.\n\nAnd third, Poke Paradise should improve portion value and drink options.\nPoke Paradise performs strongly overall, so this is more of a refinement than a major problem.\nCustomers still mentioned that bowls could be more filling and that they wanted more drink options.\nThe restaurant could test a larger bowl option, a protein upgrade, or drink combo choices.\nThe main point is that each restaurant needs a different fix.\n\nIsland Fresh needs speed, Aloha Bowl needs comfort, and Poke Paradise needs value refinement."}, {"n": 10, "kicker": "AI USE", "title": "AI supported the analysis; customer reviews drove the recommendations", "notes": "AI was used as a support tool throughout the project,\nbut the recommendations started with the actual customer reviews.\n\nThe main tools I used were Google Colab and Python, ChatGPT, and AI image generation.\n\nGoogle Colab and Python helped organize the review data,\ncalculate sentiment, and classify themes.\n\nChatGPT helped summarize patterns, refine recommendations,\nand check whether the new bowl ideas overlapped too much\nwith existing items mentioned in the reviews.\n\nAI image generation was used to create concept visuals for the two new bowls.\nSome example prompts included asking AI to classify each review\ninto one business theme, compare restaurants using sentiment and theme results,\nand create realistic menu photos using the bowl ingredients.\n\nI would recommend using AI monthly as a support tool for review analysis and brainstorming.\nHowever, I would not use AI as the final decision-maker.\nThe owner should still validate recommendations with real reviews,\nsales data, food costs, kitchen capacity, and manager judgment."}, {"n": 11, "kicker": "ACTION PLAN", "title": "Start with low-cost fixes, test the new bowls, measure monthly", "notes": "The final action plan has three phases.\nPhase one is quick fixes.\nThese include reducing the salt level in the Aloha Classic shoyu sauce,\nimproving Island Fresh lunch rush flow,\nlowering music or improving dining comfort at Aloha Bowl,\nand adding drink or value options at Poke Paradise.\n\nPhase two is menu testing.\nThe owner should launch the Garden Island Power Bowl\nand Island Crunch Protein Bowl as limited-time specials first.\nThat makes the test lower risk because the restaurant can see how customers respond\nbefore making them permanent menu items.\n\nPhase three is measuring results.\nThe owner should track bowl sales, monitor review themes monthly,\nand watch for repeated mentions of vegan options, speed, dining comfort, and portion value.\n\nThe bigger takeaway is that customer feedback should become a monthly improvement system,\nnot a one-time project. By reviewing feedback regularly,\nthe owner can keep improving the menu and customer experience over time."}, {"n": 12, "kicker": "REBUILD CHECK", "title": "A careful read found complaints the tone score missed", "notes": "After the class project, I rebuilt the analysis as a documented portfolio project and checked the method itself.\nI read every review and coded whether it actually contained a complaint, using a written codebook.\nThat showed something the tone score hid. 46 of the 90 reviews contain a complaint, \nbut the automatic tone score called 31 of those positive, because customers usually wrap a complaint in praise.\n\"The sauces were delicious, but my classic bowl was super salty\" scores as strongly positive.\n\nThe good news is the ranking of the restaurants did not change. Poke Paradise is still strongest and Aloha Bowl still needs the most help.\nBut the gap is much bigger than the tone score shows: two out of three Aloha Bowl reviews contain a complaint.\n\nAll six recommendations held up, each backed by three to five separate complaints.\nAnd the careful read found two issues the first pass missed: freshness that isn't consistent at Island Fresh, and price at Aloha Bowl.\n\nThe lesson for the owner is the same one from the AI slide: automatic tools are good for sorting reviews quickly, \nbut a person should read the complaints before making a menu or staffing decision."}];
+let i = 0;
+
+const el = {
+  img: document.getElementById('slide'),
+  kicker: document.getElementById('kicker'),
+  title: document.getElementById('title'),
+  script: document.getElementById('script'),
+  cur: document.getElementById('cur'),
+  prev: document.getElementById('prev'),
+  next: document.getElementById('next'),
+  dots: document.getElementById('dots'),
+};
+
+SLIDES.forEach((s, idx) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = s.n;
+  b.addEventListener('click', () => show(idx));
+  el.dots.appendChild(b);
+});
+
+function show(next) {
+  i = Math.max(0, Math.min(SLIDES.length - 1, next));
+  const s = SLIDES[i];
+  el.img.src = 'slides/slide-' + String(s.n).padStart(2, '0') + '.png';
+  el.img.alt = 'Slide ' + s.n + ': ' + s.title;
+  el.kicker.textContent = s.kicker;
+  el.title.textContent = s.title;
+  el.script.textContent = s.notes || 'No speaker notes for this slide.';
+  el.script.classList.toggle('empty', !s.notes);
+  el.cur.textContent = s.n;
+  el.prev.disabled = i === 0;
+  el.next.disabled = i === SLIDES.length - 1;
+  [...el.dots.children].forEach((b, idx) =>
+    b.setAttribute('aria-current', idx === i ? 'true' : 'false'));
+  location.hash = 'slide-' + s.n;
+}
+
+el.prev.addEventListener('click', () => show(i - 1));
+el.next.addEventListener('click', () => show(i + 1));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') { show(i - 1); }
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+});
+
+const start = parseInt((location.hash.match(/slide-(\d+)/) || [])[1], 10);
+show(Number.isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>
