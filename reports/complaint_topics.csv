@@ -1,0 +1,17 @@
+complaint_topic,group,plain_label,Aloha Bowl,Island Fresh,Poke Paradise,total
+crowding_seating,Dining space,Crowded / not enough seats,1,1,3,5
+wait_speed,Speed and service,Slow service / long wait,1,4,0,5
+noise,Dining space,Too loud,3,1,0,4
+ingredient_freshness,Recipe and food quality,Freshness not consistent,0,4,0,4
+portion_size,Menu gaps,Portions too small,0,0,4,4
+price_value,Price,Too expensive,4,0,0,4
+plant_based_options,Menu gaps,Few vegan / vegetarian options,4,0,0,4
+salt_sauce,Recipe and food quality,Too salty / shoyu sauce,4,0,0,4
+drink_options,Menu gaps,Few drink options,0,0,3,3
+spice_level,Recipe and food quality,Too spicy,1,1,0,2
+menu_unchanged,Menu gaps,Menu never changes,1,1,0,2
+flavor,Recipe and food quality,Not enough flavor,0,1,0,1
+parking,Dining space,Parking,0,0,1,1
+order_accuracy,Speed and service,Order mistake,0,1,0,1
+rice_texture,Recipe and food quality,Rice texture,1,0,0,1
+staff_friendliness,Speed and service,Staff not friendly,0,1,0,1

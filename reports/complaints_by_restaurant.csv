@@ -1,0 +1,4 @@
+restaurant,reviews,avg_vader,vader_positive,vader_negative,complaints,vader_positive_rate,complaint_rate
+Aloha Bowl,30,0.3295,21,3,20,0.7,0.6667
+Island Fresh,30,0.4169,23,2,15,0.7667,0.5
+Poke Paradise,30,0.5267,27,0,11,0.9,0.3667

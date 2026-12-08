@@ -1,0 +1,23 @@
+RAW DATA PROFILE: restaurant_reviews.csv
+============================================================
+Rows: 90   Columns: 2 -> ['restaurant', 'review']
+
+Reviews per restaurant:
+  Aloha Bowl      30
+  Island Fresh    30
+  Poke Paradise   30
+
+Missing values per column:
+  restaurant      0
+  review          0
+
+Exact duplicate rows: 0
+Duplicate review text: 0
+
+Words per review: min 4, median 9, max 17
+
+Reviews with double spaces: 5 (ids [9, 16, 25, 55, 75])
+Reviews with non-ASCII characters (curly dashes etc.): 2 (ids [39, 74])
+
+Columns NOT in the file (limits what we can answer):
+  no star rating, no review date, no reviewer id, no sales data

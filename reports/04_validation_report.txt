@@ -1,0 +1,85 @@
+VALIDATION REPORT
+======================================================================
+PART A: DATA CHECKS
+[PASS] Raw file has 90 rows  (90 rows)
+[PASS] Processed file has 90 rows  (90 rows)
+[PASS] Review ids are 0 to 89 with no repeats
+[PASS] Only the three expected restaurants
+[PASS] Each restaurant has 30 reviews  ({'Aloha Bowl': 30, 'Island Fresh': 30, 'Poke Paradise': 30})
+[PASS] No empty review text
+[PASS] Cleaned text keeps the same words as the raw text
+[PASS] Every review has a complaint code row
+[PASS] Every complaint topic is in the codebook
+[PASS] has_complaint is 1 exactly when a topic is given
+[PASS] VADER scores are between -1 and 1
+
+PART B: METHOD AUDIT
+----------------------------------------------------------------------
+B1. VADER versus the manual read: 46 of 90 reviews contain a complaint.
+    VADER scored  5 of them Negative
+    VADER scored 10 of them Neutral
+    VADER scored 31 of them Positive
+    -> VADER flags only 5 of 46 complaints (11%) as negative.
+    Why: most reviews are mixed ('Good poke, but it was expensive.'). VADER adds up
+    the good and bad words, so the praise outweighs the complaint. Words like
+    'salty', 'small' and 'loud' are not in its dictionary at all.
+    Examples of complaints VADER scored as Positive:
+      +0.83  [Aloha Bowl] The sauces were delicious, but my classic bowl was super salty.
+      +0.81  [Aloha Bowl] Friendly atmosphere, great food, just a bit pricey.
+      +0.78  [Poke Paradise] The place could use better seating arrangements, but the poke itself is fantastic.
+      +0.73  [Poke Paradise] Great vegan options, but the bowls are small. I wish there was more.
+      +0.71  [Poke Paradise] Portions are slightly smaller than expected but flavors are fantastic.
+
+B2. The original notebook matched keywords anywhere inside a word.
+    Reviews matched only because the keyword sat inside a different word,
+    or matched a word with a different meaning:
+      id 19 'rice': inside 'pricey' (a price complaint, counted as a rice complaint)
+      id 27 'rice': inside 'prices'
+      id 62 'rice': inside 'Prices'
+      id 36 'fast': 'Wi-fi is fast' (counted as a speed comment)
+      id 55 'fast': 'The free wi-fi was fast' (counted as a speed comment)
+      id 10 'more': 'more vegetarian options' (counted as a portion comment)
+      id 66 'small': 'the space was small' (counted as a portion comment)
+    'rice' as part of a word: 5 reviews. 'rice' as a whole word: 2 reviews.
+    Fix: this project matches whole words and short phrases only.
+
+B3. Whole-word keyword tags versus the manual codes, by topic.
+    Note: the keyword lists were written after reading these reviews, so this
+    shows the rules can repeat the manual read on THIS data. It does not prove
+    they would work on next month's reviews. Re-check them on new reviews.
+    topic                  manual keyword  both
+    salt_sauce                  4       5     4
+    spice_level                 2       2     2
+    rice_texture                1       2     1
+    ingredient_freshness        4       4     4
+    flavor                      1       2     1
+    plant_based_options         4       5     4
+    portion_size                4       6     4
+    drink_options               3       3     3
+    menu_unchanged              2       2     2
+    wait_speed                  5       5     5
+    order_accuracy              1       1     1
+    staff_friendliness          1       1     1
+    noise                       4       4     4
+    crowding_seating            5       6     5
+    parking                     1       1     1
+    price_value                 4       4     4
+    Keyword tags found 46 of 46 manually coded complaints.
+    Keyword hits that are NOT complaints (praise using the same word) are expected,
+    e.g. 'Generous portions' or 'Great vegan options'. That is why counts of
+    mentions overstate problems, and why this project counts complaints instead.
+
+B4. Do the six original recommendations hold up after the fixes?
+     4 complaints  Lower the salt in the Aloha Classic Bowl's shoyu sauce
+     4 complaints  Add a plant-based bowl (Garden Island Power Bowl)
+     4 complaints  Add a bigger protein bowl (Island Crunch Protein Bowl)
+     5 complaints  Speed up the lunch rush at Island Fresh
+     4 complaints  Make Aloha Bowl quieter and more comfortable
+     7 complaints  Better portion value and drinks at Poke Paradise
+    All six are backed by 3 or more separate complaints, so they hold.
+    Two things the original missed (see docs/06_findings_and_recommendations.md):
+     4 complaints  Aloha Bowl: price_value
+     4 complaints  Island Fresh: ingredient_freshness
+
+======================================================================
+RESULT: ALL DATA CHECKS PASS

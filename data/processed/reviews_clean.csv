@@ -1,0 +1,91 @@
+review_id,restaurant,review_text,text_for_matching,word_count
+0,Aloha Bowl,"Always fresh, always delicious. A regular stop for me, even if it is a little loud.",always fresh always delicious a regular stop for me even if it is a little loud,16
+1,Aloha Bowl,Absolutely love the freshness of the fish here. The Spicy Tuna Bowl is always spot-on.,absolutely love the freshness of the fish here the spicy tuna bowl is always spot-on,15
+2,Aloha Bowl,Great service! They always remember my usual order.,great service they always remember my usual order,8
+3,Aloha Bowl,"The sauces were delicious, but my classic bowl was super salty.",the sauces were delicious but my classic bowl was super salty,11
+4,Aloha Bowl,"Good poke, but it was expensive.",good poke but it was expensive,6
+5,Aloha Bowl,"Nice, cozy place but can get crowded. Service is usually quick though.",nice cozy place but can get crowded service is usually quick though,12
+6,Aloha Bowl,Appreciate the eco-friendly packaging.,appreciate the eco-friendly packaging,4
+7,Aloha Bowl,Great place to grab a quick healthy meal. Would recommend the salmon bowl.,great place to grab a quick healthy meal would recommend the salmon bowl,13
+8,Aloha Bowl,Best poke bowl in town! Generous portions.,best poke bowl in town generous portions,7
+9,Aloha Bowl,"Enjoyed the experience. My wife wished they had veggie bowls, though.",enjoyed the experience my wife wished they had veggie bowls though,11
+10,Aloha Bowl,"Wish they had more vegetarian options, but overall very tasty.",wish they had more vegetarian options but overall very tasty,10
+11,Aloha Bowl,"The seaweed salad side dish is a hidden gem, always fresh.",the seaweed salad side dish is a hidden gem always fresh,11
+12,Aloha Bowl,"Staff is friendly, but wait times could be shorter.",staff is friendly but wait times could be shorter,9
+13,Aloha Bowl,"Music can be loud sometimes, making conversations difficult.",music can be loud sometimes making conversations difficult,8
+14,Aloha Bowl,"Quality of fish is consistently high, but the spicy mayo is sometimes too spicy for my taste.",quality of fish is consistently high but the spicy mayo is sometimes too spicy for my taste,17
+15,Aloha Bowl,"Nice atmosphere, but the speakers were way too loud.",nice atmosphere but the speakers were way too loud,9
+16,Aloha Bowl,The classic bowl was oversalted. It ruined it for me.,the classic bowl was oversalted it ruined it for me,10
+17,Aloha Bowl,"Convenient location, but the food was too expensive.",convenient location but the food was too expensive,8
+18,Aloha Bowl,The Wasabi Shoyu bowl is a must-try!,the wasabi shoyu bowl is a must-try,7
+19,Aloha Bowl,"Friendly atmosphere, great food, just a bit pricey.",friendly atmosphere great food just a bit pricey,8
+20,Aloha Bowl,"Rice was slightly undercooked last time, but generally really good.",rice was slightly undercooked last time but generally really good,10
+21,Aloha Bowl,Fresh ingredients but limited vegan choices.,fresh ingredients but limited vegan choices,6
+22,Aloha Bowl,"Consistent quality, though menu hasn't changed in a while.",consistent quality though menu hasn't changed in a while,9
+23,Aloha Bowl,I appreciated the opportunity to customize my bowl.,i appreciated the opportunity to customize my bowl,8
+24,Aloha Bowl,"Too salty sometimes, especially the shoyu sauce.",too salty sometimes especially the shoyu sauce,7
+25,Aloha Bowl,"Nice, quick service. It was cool to a focus on recycled packaging.",nice quick service it was cool to a focus on recycled packaging,12
+26,Aloha Bowl,"Loved the Aloha Classic Bowl, but it was a bit salty.",loved the aloha classic bowl but it was a bit salty,11
+27,Aloha Bowl,Friendly staff but the prices seem high.,friendly staff but the prices seem high,7
+28,Aloha Bowl,"Love the customizable options, makes every bowl feel personalized.",love the customizable options makes every bowl feel personalized,9
+29,Aloha Bowl,They need more choices for vegans.,they need more choices for vegans,6
+30,Island Fresh,The tofu bowl here is surprisingly delicious.,the tofu bowl here is surprisingly delicious,7
+31,Island Fresh,"Portion sizes are very generous, great value for money.",portion sizes are very generous great value for money,9
+32,Island Fresh,"Good ambiance, though it gets noisy when crowded.",good ambiance though it gets noisy when crowded,8
+33,Island Fresh,"Great flavors, but the service can be slow during busy times.",great flavors but the service can be slow during busy times,11
+34,Island Fresh,Would recommend improving wait times.,would recommend improving wait times,5
+35,Island Fresh,"Loved the selection of fresh toppings, and wifi worked great.",loved the selection of fresh toppings and wifi worked great,10
+36,Island Fresh,"Wi-fi is fast, making it a good spot to eat and work.",wi-fi is fast making it a good spot to eat and work,12
+37,Island Fresh,"Always busy, but service remains friendly.",always busy but service remains friendly,6
+38,Island Fresh,The coconut shrimp topping is amazing.,the coconut shrimp topping is amazing,6
+39,Island Fresh,Their avocado is hit or miss - sometimes overripe.,their avocado is hit or miss - sometimes overripe,9
+40,Island Fresh,Best poke in terms of freshness and taste.,best poke in terms of freshness and taste,8
+41,Island Fresh,"Fresh, tasty, and a good amount of food per bowl.",fresh tasty and a good amount of food per bowl,10
+42,Island Fresh,Great place overall but it took a while to get our meal.,great place overall but it took a while to get our meal,12
+43,Island Fresh,Appreciate the variety in sauces available.,appreciate the variety in sauces available,6
+44,Island Fresh,"Nice atmosphere, feels very island-inspired.",nice atmosphere feels very island-inspired,5
+45,Island Fresh,"Great for quick, healthy meals.",great for quick healthy meals,5
+46,Island Fresh,"My first visit was great, but the ingredients didn't taste fresh on my next visit.",my first visit was great but the ingredients didn't taste fresh on my next visit,15
+47,Island Fresh,"Parking is convenient, unlike other places.",parking is convenient unlike other places,6
+48,Island Fresh,Their spicy bowl is fantastic but quite spicy indeed!,their spicy bowl is fantastic but quite spicy indeed,9
+49,Island Fresh,"Not as flavorful as other places, but the ingredients seem fresh.",not as flavorful as other places but the ingredients seem fresh,11
+50,Island Fresh,"Sometimes the fish feels a bit frozen, not the freshest.",sometimes the fish feels a bit frozen not the freshest,10
+51,Island Fresh,"Consistently fresh ingredients, would highly recommend.",consistently fresh ingredients would highly recommend,6
+52,Island Fresh,"Too crowded during lunch hours, hard to find seats.",too crowded during lunch hours hard to find seats,9
+53,Island Fresh,"Staff seemed rushed, forgot my drink.",staff seemed rushed forgot my drink,6
+54,Island Fresh,"Really enjoy the tropical-themed bowls, especially the Mango Bliss.",really enjoy the tropical-themed bowls especially the mango bliss,9
+55,Island Fresh,The free wi-fi was fast. I worked there for a couple hours.,the free wi-fi was fast i worked there for a couple hours,12
+56,Island Fresh,"Quality poke, but menu hasn't changed in a while.",quality poke but menu hasn't changed in a while,9
+57,Island Fresh,Would like faster service during lunch rush.,would like faster service during lunch rush,7
+58,Island Fresh,"The fish is fresh sometimes, but not other times.",the fish is fresh sometimes but not other times,9
+59,Island Fresh,"Staff could be friendlier, but the poke itself is good.",staff could be friendlier but the poke itself is good,10
+60,Poke Paradise,"Parking can be tough, but it's worth the visit.",parking can be tough but it's worth the visit,9
+61,Poke Paradise,"The staff remembers my order every time, impressive.",the staff remembers my order every time impressive,8
+62,Poke Paradise,"Prices are fair, and the menu has great variety.",prices are fair and the menu has great variety,9
+63,Poke Paradise,The staff was amazing.,the staff was amazing,4
+64,Poke Paradise,"The service here is exceptionally friendly, they always greet with a smile.",the service here is exceptionally friendly they always greet with a smile,12
+65,Poke Paradise,"Love their seasonal special bowls, always creative.",love their seasonal special bowls always creative,7
+66,Poke Paradise,"The food was great, but the space was small and the seating was limited.",the food was great but the space was small and the seating was limited,14
+67,Poke Paradise,"Bowls are consistently flavorful, never bland.",bowls are consistently flavorful never bland,6
+68,Poke Paradise,"Great spot for a quick, healthy lunch.",great spot for a quick healthy lunch,7
+69,Poke Paradise,Staff always makes me feel welcome. Great place.,staff always makes me feel welcome great place,8
+70,Poke Paradise,"Wish they had more drink options, but overall it's good.",wish they had more drink options but overall it's good,10
+71,Poke Paradise,Flavor combinations are creative and tasty.,flavor combinations are creative and tasty,6
+72,Poke Paradise,"Always happy with my meals, very consistent.",always happy with my meals very consistent,7
+73,Poke Paradise,"Ingredients taste very fresh, but bowls could be more filling.",ingredients taste very fresh but bowls could be more filling,10
+74,Poke Paradise,The Pineapple Paradise Bowl is my absolute favorite - refreshing and unique.,the pineapple paradise bowl is my absolute favorite - refreshing and unique,12
+75,Poke Paradise,"Great vegan options, but the bowls are small. I wish there was more.",great vegan options but the bowls are small i wish there was more,13
+76,Poke Paradise,Fast service even during peak hours.,fast service even during peak hours,6
+77,Poke Paradise,"Fish is good quality, but sometimes portions feel small.",fish is good quality but sometimes portions feel small,9
+78,Poke Paradise,Could do with a few more options for beverages.,could do with a few more options for beverages,9
+79,Poke Paradise,Highly recommend their Hawaiian bowl.,highly recommend their hawaiian bowl,5
+80,Poke Paradise,The atmosphere feels welcoming and laid back.,the atmosphere feels welcoming and laid back,7
+81,Poke Paradise,"The place could use better seating arrangements, but the poke itself is fantastic.",the place could use better seating arrangements but the poke itself is fantastic,13
+82,Poke Paradise,Very clean and well-kept restaurant.,very clean and well-kept restaurant,5
+83,Poke Paradise,The spicy sauce here has the perfect balance.,the spicy sauce here has the perfect balance,8
+84,Poke Paradise,"The rice is always perfect here, fluffy and flavorful.",the rice is always perfect here fluffy and flavorful,9
+85,Poke Paradise,Portions are slightly smaller than expected but flavors are fantastic.,portions are slightly smaller than expected but flavors are fantastic,10
+86,Poke Paradise,"Super friendly staff, they even offered me a free drink last time!",super friendly staff they even offered me a free drink last time,12
+87,Poke Paradise,I appreciate how quickly orders are prepared.,i appreciate how quickly orders are prepared,7
+88,Poke Paradise,Amazing poke but the drinks menu is pretty limited.,amazing poke but the drinks menu is pretty limited,9
+89,Poke Paradise,"A bit cramped during busy hours, but friendly environment.",a bit cramped during busy hours but friendly environment,9

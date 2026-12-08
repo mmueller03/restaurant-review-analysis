@@ -1,0 +1,38 @@
+ANSWER KEY: every number used in the README and docs
+============================================================
+
+Per restaurant (30 reviews each):
+  Aloha Bowl     avg VADER 0.33 | VADER positive 70.0% | VADER negative 3 | complaints 20 (66.7%)
+  Island Fresh   avg VADER 0.42 | VADER positive 76.7% | VADER negative 2 | complaints 15 (50.0%)
+  Poke Paradise  avg VADER 0.53 | VADER positive 90.0% | VADER negative 0 | complaints 11 (36.7%)
+
+All reviews: 90; with a complaint: 46 (51%)
+VADER on the complaints: Negative 5, Neutral 10, Positive 31
+
+Complaint topics (total, by restaurant):
+  Crowded / not enough seats        5  Aloha Bowl 1, Island Fresh 1, Poke Paradise 3
+  Slow service / long wait          5  Aloha Bowl 1, Island Fresh 4
+  Too loud                          4  Aloha Bowl 3, Island Fresh 1
+  Freshness not consistent          4  Island Fresh 4
+  Portions too small                4  Poke Paradise 4
+  Too expensive                     4  Aloha Bowl 4
+  Few vegan / vegetarian options    4  Aloha Bowl 4
+  Too salty / shoyu sauce           4  Aloha Bowl 4
+  Few drink options                 3  Poke Paradise 3
+  Too spicy                         2  Aloha Bowl 1, Island Fresh 1
+  Menu never changes                2  Aloha Bowl 1, Island Fresh 1
+  Not enough flavor                 1  Island Fresh 1
+  Parking                           1  Poke Paradise 1
+  Order mistake                     1  Island Fresh 1
+  Rice texture                      1  Aloha Bowl 1
+  Staff not friendly                1  Island Fresh 1
+
+Recommendations and their evidence:
+  4 complaints  1. Lower the salt in the Aloha Classic Bowl's shoyu sauce, offer sauce on the side
+  4 complaints  2. Add the Garden Island Power Bowl (plant-based)
+  4 complaints  3. Add the Island Crunch Protein Bowl (bigger, protein-forward)
+  5 complaints  4. Speed up the Island Fresh lunch rush
+  4 complaints  5. Make Aloha Bowl quieter and less crowded
+  3 complaints  6. Add drink options at Poke Paradise
+  4 complaints  New A. Check freshness consistency at Island Fresh
+  4 complaints  New B. Watch price value at Aloha Bowl
